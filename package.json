@@ -3,7 +3,7 @@
   "version": "0.0.0-development",
   "private": true,
   "engines": {
-    "node": ">=24.11.0"
+    "node": ">=26.0.0"
   },
   "scripts": {
     "dev": "npm run prisma:generate && webpack",
@@ -102,7 +102,7 @@
     "@types/jest": "^30.0.0",
     "@types/jest-axe": "^3.5.9",
     "@types/lodash": "^4.17.27",
-    "@types/node": "^24.19.2",
+    "@types/node": "^26.6.11",
     "@types/nunjucks": "^3.2.6",
     "@types/nunjucks-date": "0.0.7",
     "@types/passport": "^1.0.17",

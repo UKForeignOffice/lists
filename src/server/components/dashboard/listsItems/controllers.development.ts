@@ -241,7 +241,7 @@ async function findReminders(listId: number) {
       });
 
       const eventIds = events.map((event) => `${event.id}`);
-      const deleteUrl = new URLSearchParams({ del: eventIds });
+      const deleteUrl = new URLSearchParams({ del: eventIds.join(",") });
 
       return {
         weeksSinceStart,
