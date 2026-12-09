@@ -25,7 +25,7 @@ RUN npm run build:${BUILD_MODE}
 FROM base AS prod-dependencies
 WORKDIR /usr/src/app
 COPY --chown=node package.json package-lock.json ./
-RUN npm ci --omit=dev
+RUN npm ci --omit=dev --ignore-scripts
 
 FROM base AS prod
 # as root, remove all unnecessary binaries for production
