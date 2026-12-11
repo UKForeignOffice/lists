@@ -151,7 +151,7 @@
     "promise-polyfill": "8.3.0",
     "redis-mock": "^0.56.3",
     "sass": "^1.106.1",
-    "sass-loader": "^17.0.1",
+    "sass-loader": "^17.1.1",
     "semantic-release": "^25.0.9",
     "supertest": "^7.3.1",
     "tsconfig-paths-webpack-plugin": "^4.2.0",
