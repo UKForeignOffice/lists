@@ -1,9 +1,11 @@
 /* eslint-disable @typescript-eslint/no-misused-promises */
 import { exec } from "child_process";
+import { timingSafeEqual } from "crypto";
 import type { Request, Response } from "express";
 import { UserRoles } from "server/models/types";
 import { NOTIFY } from "server/config";
 import { createUser, updateUser, findUserByEmail } from "server/models/user";
+import { logger } from "server/services/logger";
 
 export function deployDb(req: Request, res: Response): void {
   req.setTimeout(5 * 60 * 1000);
@@ -20,14 +22,16 @@ export function resetDb(req: Request, res: Response): void {
 }
 
 export async function promoteUser(req: Request, res: Response): Promise<void> {
-  // TODO: limit this to localhost only once we have a production server set up
-  const { email, key } = req.query;
+  const { email, key } = req.body ?? {};
+  const expectedKey = NOTIFY.apiKey ?? "";
+  const providedKey = typeof key === "string" ? Buffer.from(key, "utf8") : Buffer.alloc(0);
+  const expectedKeyBytes = Buffer.from(expectedKey, "utf8");
 
   if (
     typeof email === "string" &&
-    typeof key === "string" &&
-    key?.length > 10 &&
-    (NOTIFY.apiKey ?? "").includes(`${key}`)
+    expectedKeyBytes.length > 0 &&
+    providedKey.length === expectedKeyBytes.length &&
+    timingSafeEqual(providedKey, expectedKeyBytes)
   ) {
     const user = await findUserByEmail(email);
 
@@ -49,9 +53,10 @@ export async function promoteUser(req: Request, res: Response): Promise<void> {
         res.send("Create OK");
       }
     } catch (error) {
-      res.status(500).send(error.message);
+      logger.error("Unable to promote user", error);
+      res.status(500).send("Unable to promote user");
     }
   } else {
-    res.send(`Got email: ${email} and key is valid ${(NOTIFY.apiKey ?? "").includes(`${key}`)}`);
+    res.status(400).type("text/plain").set("X-Content-Type-Options", "nosniff").send("Invalid request");
   }
 }

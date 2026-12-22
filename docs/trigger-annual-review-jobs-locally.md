@@ -27,6 +27,8 @@ http://localhost:3000/login
 
 If you cannot access admin-only pages after login, promote your user role in the local DB.
 
+The development promotion endpoint requires an existing administrator session, a loopback connection, and a CSRF-protected POST with the complete Notify API key in the request body. It cannot bootstrap the first administrator and is unavailable in production.
+
 ## 2) Set yourself as Administrator (if required)
 
 Replace the email before running:
